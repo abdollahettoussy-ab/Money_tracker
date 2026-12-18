@@ -114,8 +114,7 @@ SELECT AVG( amount)
 FROM transactions
 WHERE type = 'expense';
 
-SELECT MAX (amount) FROM transactions
-WHERE type = 'expense' ;
+SELECT * FROM transactions WHERE amount = (SELECT MAX(amount) FROM transactions WHERE type = 'expense');
 SELECT MIN (amount) FROM transactions
 WHERE type = 'expense';
 SELECT SUM (amount)
@@ -125,4 +124,4 @@ WHERE type = 'expense' AND
 SELECT SUM (amount)
 FROM transactions
 WHERE type = 'income' AND 
- transaction_date BETWEEN '2026-08-01' AND '2026-08-25';
+ MONTH(transaction_date) = 8;
