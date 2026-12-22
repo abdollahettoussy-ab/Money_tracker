@@ -1,6 +1,7 @@
--- Active: 1797264313458@@127.0.0.1@3307@money_tracker
+-- Active: 1797941781154@@127.0.0.1@3307
 
 DROP DATABASE IF EXISTS money_tracker;
+
 CREATE DATABASE money_tracker;
 
 SHOW DATABASES;
@@ -10,8 +11,10 @@ USE money_tracker;
 CREATE Table categories(  -- cration le tableau category       
     id INT PRIMARY KEY AUTO_INCREMENT, -- les nouveaux category avait un unique id--
     name VARCHAR(100) NOT NULL, -- prisise le nom de category à infferieurs de 100 lettre-- 
-    description TEXT   -- le description doit etre opptionelle --
+    description TEXT,   -- le description doit etre opptionelle --
+    users_id INT NOT NULL REFERENCES users(id)
 );
+
 
 CREATE Table transactions(
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -19,16 +22,32 @@ CREATE Table transactions(
     description TEXT NOT NULL ,    
     type VARCHAR(10) NOT NULL CHECK (type IN ('income','expense')), -- le résultat doit oblégatoir soi 'income' ou 'expense'--
     transaction_date  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, -- préssise la date a chaque transaction avec ca date -- 
-    category_id INT NOT NULL REFERENCES categories(id) -- dans category_id le id primery devirn un id foreign --
+    category_id INT NOT NULL REFERENCES categories(id), -- dans category_id le id primery devirn un id foreign --
+    users_id INT NOT NULL REFERENCES users(id)
 
 );
+CREATE Table users(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    password_hash VARCHAR(200) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 
 
 
 
 DESC transactions;
 
-
+INSERT INTO users (full_name, email, password_hash)
+VALUES
+('Ahmed Amrani', 'ahmed@example.com', 'test_hash_1'),
+('Sara Alaoui', 'sara@example.com', 'test_hash_2'),
+('Youssef Bennani', 'youssef@example.com', 'test_hash_3'),
+('Salma Idrissi', 'salma@example.com', 'test_hash_4'),
+('Omar Mansouri', 'omar@example.com', 'test_hash_5');
+SELECT * from users;
 INSERT INTO categories(name, description) VALUES
 ('Alimentation', 'Achats alimentaires et repas.'),
 ('Transport', 'Déplacements, carburant et transport public.'),
