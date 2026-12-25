@@ -7,12 +7,25 @@ CREATE DATABASE money_tracker;
 SHOW DATABASES;
 
 USE money_tracker;
+CREATE Table users(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+);
 
 CREATE Table categories(  -- cration le tableau category       
     id INT PRIMARY KEY AUTO_INCREMENT, -- les nouveaux category avait un unique id--
     name VARCHAR(100) NOT NULL, -- prisise le nom de category à infferieurs de 100 lettre-- 
     description TEXT,   -- le description doit etre opptionelle --
-    users_id INT NOT NULL REFERENCES users(id)
+    users_id INT NOT NULL,
+    UNIQUE(name, users_id),
+    FOREIGN KEY(users_id) 
+    REFERENCES users(id)
+    ON DELETE CASCADE
+
 );
 
 
@@ -23,16 +36,15 @@ CREATE Table transactions(
     type VARCHAR(10) NOT NULL CHECK (type IN ('income','expense')), -- le résultat doit oblégatoir soi 'income' ou 'expense'--
     transaction_date  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, -- préssise la date a chaque transaction avec ca date -- 
     category_id INT NOT NULL REFERENCES categories(id), -- dans category_id le id primery devirn un id foreign --
-    users_id INT NOT NULL REFERENCES users(id)
+    users_id INT NOT NULL,
+    FOREIGN KEY(users_id)
+    REFERENCES users(id)
+    ON DELETE CASCADE
 
 );
-CREATE Table users(
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    full_name VARCHAR(100) NOT NULL,
-    email VARCHAR(150) UNIQUE NOT NULL,
-    password_hash VARCHAR(200) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+
+
+
 
 
 
@@ -48,7 +60,7 @@ VALUES
 ('Salma Idrissi', 'salma@example.com', 'test_hash_4'),
 ('Omar Mansouri', 'omar@example.com', 'test_hash_5');
 SELECT * from users;
-INSERT INTO categories(name, description) VALUES
+INSERT INTO categories(name, description, ) VALUES
 ('Alimentation', 'Achats alimentaires et repas.'),
 ('Transport', 'Déplacements, carburant et transport public.'),
 ('Logement', 'Loyer, eau et électricité.'),
@@ -58,7 +70,7 @@ INSERT INTO categories(name, description) VALUES
 
 SELECT * FROM categories;
 
-INSERT INTO transactions(amount, description, type, transaction_date, category_id) VALUES
+INSERT INTO transactions(amount, description, type, transaction_date, category_id, users_id) VALUES
 ('1200.00', 'Salaire octobre', 'income', '2026-12-12', 5),
 ('2200.00', 'Paiement du loyer', 'expense', '2026-12-08', 1),
 ('3420.00', 'Courses au supermarché', 'income', '2026-10-22', 4),
@@ -143,4 +155,7 @@ WHERE type = 'expense' AND
 SELECT SUM (amount)
 FROM transactions
 WHERE type = 'income' AND 
- MONTH(transaction_date) = 8;
+MONTH(transaction_date) = 8;
+
+SELECT id, email, password_hash
+FROM money_tracker.users;

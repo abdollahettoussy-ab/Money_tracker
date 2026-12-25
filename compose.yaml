@@ -10,5 +10,21 @@ services:
     volumes:
       - money_tracker_data:/var/lib/mysql
 
+  app:
+    build: .
+    container_name: money-tracker-php
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - ./public:/var/www/html
+      - ./cinfig:/var/www/config:ro
+    env_file:
+      - .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+    depends_on:
+      - db
+
 volumes:
   money_tracker_data:
