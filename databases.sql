@@ -12,7 +12,7 @@ CREATE Table users(
     full_name VARCHAR(100) NOT NULL,
     email VARCHAR(150) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     
 );
 
@@ -60,47 +60,50 @@ VALUES
 ('Salma Idrissi', 'salma@example.com', 'test_hash_4'),
 ('Omar Mansouri', 'omar@example.com', 'test_hash_5');
 SELECT * from users;
-INSERT INTO categories(name, description, ) VALUES
-('Alimentation', 'Achats alimentaires et repas.'),
-('Transport', 'Déplacements, carburant et transport public.'),
-('Logement', 'Loyer, eau et électricité.'),
-('Santé', 'Médicaments et consultations médicales.'),
-('Salaire', 'Revenus mensuels du travail.'),
-('Loisirs', 'Activités, sorties et divertissements.');
+SELECT id, full_name, email FROM users;
+INSERT INTO categories(name, description, users_id ) VALUES
+('Alimentation', 'Achats alimentaires et repas.', 1),
+('Transport', 'Déplacements, carburant et transport public.',5),
+('Logement', 'Loyer, eau et électricité.',4),
+('Santé', 'Médicaments et consultations médicales.',2),
+('Salaire', 'Revenus mensuels du travail.',5),
+('Loisirs', 'Activités, sorties et divertissements.',3);
 
 SELECT * FROM categories;
 
-INSERT INTO transactions(amount, description, type, transaction_date, category_id, users_id) VALUES
-('1200.00', 'Salaire octobre', 'income', '2026-12-12', 5),
-('2200.00', 'Paiement du loyer', 'expense', '2026-12-08', 1),
-('3420.00', 'Courses au supermarché', 'income', '2026-10-22', 4),
-('7200.00', 'Abonnement transport', 'income', '2026-10-12', 3),
-('9500.00', 'Facture électricité', 'income', '2026-09-20', 1),
-('10000.00', 'Achat de médicaments', 'income', '2026-09-04', 2),
-('5400.00', 'Sortie au cinéma', 'expense', '2026-08-25', 5),
-('4800.00', 'Déjeuner au restaurant', 'income', '2026-08-15', 3),
-('9400.00', 'Carburant voiture', 'income', '2026-08-13', 4),
-('13200.00', 'Prime de performance', 'expense', '2026-08-01', 2),
-('8700.00', 'Salaire novembre', 'expense', '2026-07-22', 1),
-('6400.00', 'Paiement du loyer', 'income', '2026-07-19', 5),
-('9400.00', 'Courses alimentaires', 'income', '2026-07-08', 3),
-('7100.00', 'Consultation médicale', 'income', '2026-06-28', 1),
-('12400.00', 'Abonnement transport', 'income', '2026-06-13', 2),
-('9500.00', 'Facture électricité', 'expense', '2026-06-06', 4),
-('30000.00', 'Achat de jeux vidéo', 'income', '2026-05-18', 2),
-('8400.00', '	Petit déjeuner', 'income', '2026-05-12', 5),
-('9700.00', 'Trajets en taxi', 'income', '2026-05-01', 4),
-('62300.00', 'Prime exceptionnelle', 'expense', '2026-04-20', 3),
-('7100.00', 'Salaire décembre', 'income', '2026-04-08', 1),
-('5800.00', 'Paiement du loyer', 'income', '2026-03-22', 2),
-('1600.00', 'Courses au supermarché', 'income', '2026-03-12', 4),
-('7500.00', 'Abonnement transport', 'income', '2026-03-07', 5),
-('6700.00', 'Achat de vitamines', 'income', '2026-02-03', 1),
-('1200.00', 'Abonnement salle de sport', 'expense', '2026-01-28', 2),
-('9600.00', 'Dîner au restaurant', 'income', '2026-01-18', 3),
-('800.00', 'Prime de fin de projet', 'income', '2026-01-15', 2),
-('8500.00', 'Prime de fin dannée', 'income', '2026-01-10', 4),
-('1500.00', 'Trajets en taxi', 'expense', '2026-01-8', 1);
+INSERT INTO transactions
+(amount, description, type, transaction_date, category_id, users_id)
+VALUES
+(1200.00, 'Salaire octobre', 'income', '2026-12-12', 5, 1),
+(2200.00, 'Paiement du loyer', 'expense', '2026-12-08', 3, 1),
+(3420.00, 'Courses au supermarché', 'expense', '2026-10-22', 1, 1),
+(7200.00, 'Abonnement transport', 'expense', '2026-10-12', 2, 1),
+(9500.00, 'Facture électricité', 'expense', '2026-09-20', 3, 1),
+(10000.00, 'Achat de médicaments', 'expense', '2026-09-04', 4, 1),
+(5400.00, 'Sortie au cinéma', 'expense', '2026-08-25', 6, 1),
+(4800.00, 'Déjeuner au restaurant', 'expense', '2026-08-15', 1, 1),
+(9400.00, 'Carburant voiture', 'expense', '2026-08-13', 2, 1),
+(13200.00, 'Prime de performance', 'income', '2026-08-01', 5, 1),
+(8700.00, 'Salaire novembre', 'income', '2026-07-22', 5, 1),
+(6400.00, 'Paiement du loyer', 'expense', '2026-07-19', 3, 1),
+(9400.00, 'Courses alimentaires', 'expense', '2026-07-08', 1, 1),
+(7100.00, 'Consultation médicale', 'expense', '2026-06-28', 4, 1),
+(12400.00, 'Abonnement transport', 'expense', '2026-06-13', 2, 1),
+(9500.00, 'Facture électricité', 'expense', '2026-06-06', 3, 1),
+(30000.00, 'Achat de jeux vidéo', 'expense', '2026-05-18', 6, 1),
+(8400.00, 'Petit déjeuner', 'expense', '2026-05-12', 1, 1),
+(9700.00, 'Trajets en taxi', 'expense', '2026-05-01', 2, 1),
+(62300.00, 'Prime exceptionnelle', 'income', '2026-04-20', 5, 1),
+(7100.00, 'Salaire décembre', 'income', '2026-04-08', 5, 1),
+(5800.00, 'Paiement du loyer', 'expense', '2026-03-22', 3, 1),
+(1600.00, 'Courses au supermarché', 'expense', '2026-03-12', 1, 1),
+(7500.00, 'Abonnement transport', 'expense', '2026-03-07', 2, 1),
+(6700.00, 'Achat de vitamines', 'expense', '2026-02-03', 4, 1),
+(1200.00, 'Abonnement salle de sport', 'expense', '2026-01-28', 6, 1),
+(9600.00, 'Dîner au restaurant', 'expense', '2026-01-18', 1, 1),
+(800.00, 'Prime de fin de projet', 'income', '2026-01-15', 5, 1),
+(8500.00, 'Prime de fin d''année', 'income', '2026-01-10', 5, 1),
+(1500.00, 'Trajets en taxi', 'expense', '2026-01-08', 2, 1);
 
 SELECT COUNT(*) FROM transactions;
 
@@ -157,5 +160,6 @@ FROM transactions
 WHERE type = 'income' AND 
 MONTH(transaction_date) = 8;
 
-SELECT id, email, password_hash
-FROM money_tracker.users;
+SELECT id, full_name, email, password_hash
+FROM users
+ORDER BY id DESC;
