@@ -74,36 +74,36 @@ SELECT * FROM categories;
 INSERT INTO transactions
 (amount, description, type, transaction_date, category_id, users_id)
 VALUES
-(1200.00, 'Salaire octobre', 'income', '2026-12-12', 5, 1),
-(2200.00, 'Paiement du loyer', 'expense', '2026-12-08', 3, 1),
-(3420.00, 'Courses au supermarché', 'expense', '2026-10-22', 1, 1),
-(7200.00, 'Abonnement transport', 'expense', '2026-10-12', 2, 1),
-(9500.00, 'Facture électricité', 'expense', '2026-09-20', 3, 1),
-(10000.00, 'Achat de médicaments', 'expense', '2026-09-04', 4, 1),
-(5400.00, 'Sortie au cinéma', 'expense', '2026-08-25', 6, 1),
-(4800.00, 'Déjeuner au restaurant', 'expense', '2026-08-15', 1, 1),
-(9400.00, 'Carburant voiture', 'expense', '2026-08-13', 2, 1),
-(13200.00, 'Prime de performance', 'income', '2026-08-01', 5, 1),
-(8700.00, 'Salaire novembre', 'income', '2026-07-22', 5, 1),
-(6400.00, 'Paiement du loyer', 'expense', '2026-07-19', 3, 1),
-(9400.00, 'Courses alimentaires', 'expense', '2026-07-08', 1, 1),
-(7100.00, 'Consultation médicale', 'expense', '2026-06-28', 4, 1),
-(12400.00, 'Abonnement transport', 'expense', '2026-06-13', 2, 1),
-(9500.00, 'Facture électricité', 'expense', '2026-06-06', 3, 1),
-(30000.00, 'Achat de jeux vidéo', 'expense', '2026-05-18', 6, 1),
-(8400.00, 'Petit déjeuner', 'expense', '2026-05-12', 1, 1),
-(9700.00, 'Trajets en taxi', 'expense', '2026-05-01', 2, 1),
-(62300.00, 'Prime exceptionnelle', 'income', '2026-04-20', 5, 1),
-(7100.00, 'Salaire décembre', 'income', '2026-04-08', 5, 1),
-(5800.00, 'Paiement du loyer', 'expense', '2026-03-22', 3, 1),
-(1600.00, 'Courses au supermarché', 'expense', '2026-03-12', 1, 1),
-(7500.00, 'Abonnement transport', 'expense', '2026-03-07', 2, 1),
-(6700.00, 'Achat de vitamines', 'expense', '2026-02-03', 4, 1),
-(1200.00, 'Abonnement salle de sport', 'expense', '2026-01-28', 6, 1),
-(9600.00, 'Dîner au restaurant', 'expense', '2026-01-18', 1, 1),
-(800.00, 'Prime de fin de projet', 'income', '2026-01-15', 5, 1),
-(8500.00, 'Prime de fin d''année', 'income', '2026-01-10', 5, 1),
-(1500.00, 'Trajets en taxi', 'expense', '2026-01-08', 2, 1);
+(1200.00, 'Salaire octobre', 'income', '2026-12-12', 5, 6),
+(2200.00, 'Paiement du loyer', 'expense', '2026-12-08', 1, 6),
+(3420.00, 'Courses au supermarché', 'expense', '2026-10-22', 4, 6),
+(7200.00, 'Abonnement transport', 'expense', '2026-10-12', 3, 6),
+(9500.00, 'Facture électricité', 'expense', '2026-09-20', 1, 6),
+(10000.00, 'Achat de médicaments', 'expense', '2026-09-04', 2, 6),
+(5400.00, 'Sortie au cinéma', 'expense', '2026-08-25', 5, 6),
+(4800.00, 'Déjeuner au restaurant', 'expense', '2026-08-15', 3, 6),
+(9400.00, 'Carburant voiture', 'expense', '2026-08-13', 4, 6),
+(13200.00, 'Prime de performance', 'income', '2026-08-01', 2, 6),
+(8700.00, 'Salaire novembre', 'income', '2026-07-22', 1, 6),
+(6400.00, 'Paiement du loyer', 'expense', '2026-07-19', 5, 6),
+(9400.00, 'Courses alimentaires', 'expense', '2026-07-08', 3, 6),
+(7100.00, 'Consultation médicale', 'expense', '2026-06-28', 1, 6),
+(12400.00, 'Abonnement transport', 'expense', '2026-06-13', 2, 6),
+(9500.00, 'Facture électricité', 'expense', '2026-06-06', 4, 6),
+(30000.00, 'Achat de jeux vidéo', 'expense', '2026-05-18', 2, 6),
+(8400.00, 'Petit déjeuner', 'expense', '2026-05-12', 5, 6),
+(9700.00, 'Trajets en taxi', 'expense', '2026-05-01', 4, 6),
+(62300.00, 'Prime exceptionnelle', 'income', '2026-04-20', 3, 6),
+(7100.00, 'Salaire décembre', 'income', '2026-04-08', 1, 1),
+(5800.00, 'Paiement du loyer', 'expense', '2026-03-22', 2, 1),
+(1600.00, 'Courses au supermarché', 'expense', '2026-03-12', 4, 2),
+(7500.00, 'Abonnement transport', 'expense', '2026-03-07', 5, 2),
+(6700.00, 'Achat de vitamines', 'expense', '2026-02-03', 1, 3),
+(1200.00, 'Abonnement salle de sport', 'expense', '2026-01-28', 2, 3),
+(9600.00, 'Dîner au restaurant', 'expense', '2026-01-18', 3, 4),
+(800.00, 'Prime de fin de projet', 'income', '2026-01-15', 2, 4),
+(8500.00, 'Prime de fin d''année', 'income', '2026-01-10', 4, 5),
+(1500.00, 'Trajets en taxi', 'expense', '2026-01-08', 1, 5);
 
 SELECT COUNT(*) FROM transactions;
 
@@ -160,6 +160,8 @@ FROM transactions
 WHERE type = 'income' AND 
 MONTH(transaction_date) = 8;
 
-SELECT id, full_name, email, password_hash
+SELECT id, full_name, email,
+       LEFT(password_hash, 7) AS hash_prefix
 FROM users
 ORDER BY id DESC;
+
